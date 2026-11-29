@@ -394,7 +394,7 @@ const faqSchema = {
       <!-- Business name + tagline in left column -->
       <h1 class="biz-name">{heroTagline}</h1>
       <p style="font-size:1.1rem;color:#555;margin:0 0 1rem 0;line-height:1.5;">{heroSubtext}</p>
-      <img src="/photos/hero.jpg" alt={heroAlt} loading="eager" />
+      <img src="/photos/hero.jpg" alt={heroAlt} loading="eager" fetchpriority="high" decoding="async" />
       <a href={`tel:${phoneE164}`} class="call-now-btn">📞 CALL NOW — {phone}</a>
     </div>
     <div class="form-col">
@@ -422,23 +422,23 @@ const faqSchema = {
           </div>
         </div>
         <div class="form-group">
-          <label>Name *</label>
+          <label for="qf-first">Name *</label>
           <div class="name-row">
-            <input type="text" name="firstName" required placeholder="First" />
-            <input type="text" name="lastName" required placeholder="Last" />
+            <input id="qf-first" type="text" name="firstName" required placeholder="First" autocomplete="given-name" />
+            <input type="text" name="lastName" placeholder="Last" aria-label="Last name" autocomplete="family-name" />
           </div>
         </div>
         <div class="form-group">
-          <label>Phone Number *</label>
-          <input type="tel" name="phone" required />
+          <label for="qf-phone">Phone Number *</label>
+          <input id="qf-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" />
         </div>
         <div class="form-group">
-          <label>Email *</label>
-          <input type="email" name="email" required />
+          <label for="qf-email">Email <span style="font-weight:400;color:#777">(optional)</span></label>
+          <input id="qf-email" type="email" name="email" autocomplete="email" />
         </div>
         <div class="form-group">
-          <label>Details (optional)</label>
-          <textarea name="comment" rows="3" placeholder="Number of windows, special requests, etc."></textarea>
+          <label for="qf-comment">Details <span style="font-weight:400;color:#777">(optional)</span></label>
+          <textarea id="qf-comment" name="comment" rows="3" placeholder="Number of windows, special requests, etc."></textarea>
         </div>
         <button type="submit" class="submit-btn" id="submit-btn">Get My Free Quote →</button>
       </form>
@@ -599,7 +599,7 @@ const faqSchema = {
         msg.textContent = 'Something went wrong. Please call us directly or try again.';
         btn.parentNode.insertBefore(msg, btn.nextSibling);
         setTimeout(function() {
-          btn.textContent = 'Submit';
+          btn.textContent = 'Get My Free Quote';
           btn.style.background = '';
           if (msg.parentNode) msg.remove();
         }, 4000);

@@ -409,31 +409,31 @@ const stateAbbr = city.name.includes('OH') ? 'OH' : 'KY';
   <!-- Quote Form — matches landing page -->
   <div class="section" style="max-width:500px;margin:0 auto;">
     <div class="form-banner">
-      <p class="form-banner-title">FREE INSTANT QUOTE</p>
-      <p class="form-banner-sub">ENTER YOUR INFO BELOW</p>
+      <p class="form-banner-title">GET A FREE QUOTE</p>
+      <p class="form-banner-sub">WE&rsquo;LL CALL YOU BACK</p>
     </div>
     <form class="form-card" id="quote-form">
       <p class="form-note">* Indicates required field</p>
       <div class="form-group">
-        <label>Name *</label>
+        <label for="qf-first">Name *</label>
         <div class="name-row">
-          <input type="text" name="firstName" required placeholder="First" />
-          <input type="text" name="lastName" required placeholder="Last" />
+          <input id="qf-first" type="text" name="firstName" required placeholder="First" autocomplete="given-name" />
+          <input type="text" name="lastName" placeholder="Last" aria-label="Last name" autocomplete="family-name" />
         </div>
       </div>
       <div class="form-group">
-        <label>Phone Number *</label>
-        <input type="tel" name="phone" required />
+        <label for="qf-phone">Phone Number *</label>
+        <input id="qf-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" />
       </div>
       <div class="form-group">
-        <label>Email *</label>
-        <input type="email" name="email" required />
+        <label for="qf-email">Email <span style="font-weight:400;color:#777">(optional)</span></label>
+        <input id="qf-email" type="email" name="email" autocomplete="email" />
       </div>
       <div class="form-group">
-        <label>Details (optional)</label>
-        <textarea name="comment" rows="4" placeholder="Number of windows, inside/outside, storm windows, etc."></textarea>
+        <label for="qf-comment">Details <span style="font-weight:400;color:#777">(optional)</span></label>
+        <textarea id="qf-comment" name="comment" rows="4" placeholder="Number of windows, inside/outside, storm windows, etc."></textarea>
       </div>
-      <button type="submit" class="submit-btn" id="submit-btn">Submit</button>
+      <button type="submit" class="submit-btn" id="submit-btn">Get My Free Quote</button>
     </form>
   </div>
 
@@ -557,7 +557,7 @@ const stateAbbr = city.name.includes('OH') ? 'OH' : 'KY';
         msg.textContent = 'Something went wrong. Please call us directly or try again.';
         btn.parentNode.insertBefore(msg, btn.nextSibling);
         setTimeout(function() {
-          btn.textContent = 'Submit';
+          btn.textContent = 'Get My Free Quote';
           btn.style.background = '';
           if (msg.parentNode) msg.remove();
         }, 4000);

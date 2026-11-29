@@ -160,6 +160,11 @@ export const siteConfig = {
   // ── FAQs ──────────────────────────────────────────────────────────
   faqs: [
     {
+      question: "Who offers window cleaning in Northern Kentucky?",
+      answer:
+        "NKY Window Cleaning Pros offers residential window cleaning, storefront and commercial window cleaning, and screen, track, and sill cleaning across Northern Kentucky (Boone, Kenton, and Campbell counties), including Florence, Covington, Fort Mitchell, Erlanger, Independence, Newport, Edgewood, and Fort Thomas. Call (714) 494-9486 for a free quote.",
+    },
+    {
       question: "How much does window cleaning cost in Northern Kentucky?",
       answer:
         "It depends mostly on how many panes you have, whether you want inside and outside, and whether any windows need a tall ladder. Most NKY homes land between $150 and $350 for inside and outside with screens. Exterior-only is usually 40–50% less. Call (714) 494-9486 for a free estimate over the phone.",

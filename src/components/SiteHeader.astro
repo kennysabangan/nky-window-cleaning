@@ -43,15 +43,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     gap: 1rem;
   }
   .brand {
-    display: none;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: #fff;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     text-decoration: none;
   }
   .phone-btn {
     color: #fff;
-    font-size: 1.3rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    flex-shrink: 0;
     font-weight: 700;
     text-decoration: none;
     margin-left: auto;
@@ -71,7 +77,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .nav-links a { color: #fff; text-decoration: none; }
   .nav-links a[aria-current='page'] { text-decoration: underline; text-underline-offset: 4px; }
   @media (min-width: 900px) {
-    .brand { display: block; }
+    .brand { font-size: 1.05rem; }
+    .phone-btn { font-size: 1.3rem; }
     .nav-wrap { display: block; }
     .phone-btn { margin-left: 0; }
   }

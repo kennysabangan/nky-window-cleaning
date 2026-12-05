@@ -14,6 +14,7 @@ export default defineConfig({
   },
 
   integrations: [sitemap({
+    lastmod: new Date('2026-12-05'),
     filter: (page) => !page.includes('404'),
   })]
 });
